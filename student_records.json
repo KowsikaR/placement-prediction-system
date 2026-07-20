@@ -1,0 +1,267 @@
+[
+    {
+        "name": "KOWSIKA",
+        "roll_no": "25MCM020",
+        "email": "kowsikar18@gmail.com",
+        "department": "M.Sc Computer Science",
+        "skills": "Java, Python, C++, C, SQL, HTML, CSS",
+        "skills_list": [
+            "Java",
+            "Python",
+            "C++",
+            "C",
+            "SQL",
+            "HTML",
+            "CSS"
+        ],
+        "internship": "Yes",
+        "tenth": 89.0,
+        "twelfth": 98.0,
+        "ug_percentage": 87.0,
+        "pg_cgpa": 8.6,
+        "communication": 78,
+        "logical": 88,
+        "quantitative": 89,
+        "verbal": 89,
+        "technical": 87,
+        "aptitude_score": 88,
+        "academic": 90,
+        "probability": 92,
+        "initial_probability": 92.0,
+        "initial_completed_certification_count": 10,
+        "certification_improvement": 12,
+        "status": "HIGH",
+        "readiness_score": 100,
+        "companies": [
+            "TCS",
+            "Wipro",
+            "Infosys",
+            "Accenture",
+            "Cognizant",
+            "Capgemini",
+            "HCL",
+            "Zoho",
+            "Deloitte",
+            "IBM"
+        ],
+        "areas": [
+            "Practice mock interviews.",
+            "Improve your resume and LinkedIn profile.",
+            "Participate in aptitude and technical mock tests."
+        ],
+        "certifications": [
+            "FastAPI Backend Development",
+            "React Frontend Development",
+            "AWS Solutions Architect Associate",
+            "Google Cloud Digital Leader",
+            "DevOps Fundamentals"
+        ],
+        "completed_certifications": [
+            "Microsoft Azure Fundamentals",
+            "Power BI Certification",
+            "SQL and Database Certification",
+            "Machine Learning Fundamentals",
+            "AWS Certified Cloud Practitioner",
+            "Python Programming Certification",
+            "Git and GitHub Certification",
+            "Web Development Certification",
+            "Java Programming Certification",
+            "Docker Fundamentals",
+            "Cybersecurity Fundamentals",
+            "Cloud Computing Fundamentals",
+            "Data Structures and Algorithms",
+            "Linux Fundamentals",
+            "API Development with Python",
+            "CYBER SECURITY"
+        ],
+        "model_accuracy": 83.72,
+        "model_status": "HIGH",
+        "prediction_label": 1,
+        "history": [
+            {
+                "completed_certifications": [
+                    "Microsoft Azure Fundamentals",
+                    "Power BI Certification",
+                    "SQL and Database Certification",
+                    "Machine Learning Fundamentals"
+                ],
+                "probability": 92,
+                "readiness_score": 88,
+                "status": "HIGH"
+            },
+            {
+                "completed_certifications": [
+                    "Microsoft Azure Fundamentals",
+                    "Power BI Certification",
+                    "SQL and Database Certification",
+                    "Machine Learning Fundamentals",
+                    "AWS Certified Cloud Practitioner",
+                    "Python Programming Certification",
+                    "Git and GitHub Certification"
+                ],
+                "probability": 92,
+                "readiness_score": 94,
+                "status": "HIGH"
+            },
+            {
+                "completed_certifications": [
+                    "Microsoft Azure Fundamentals",
+                    "Power BI Certification",
+                    "SQL and Database Certification",
+                    "Machine Learning Fundamentals",
+                    "AWS Certified Cloud Practitioner",
+                    "Python Programming Certification",
+                    "Git and GitHub Certification",
+                    "Web Development Certification"
+                ],
+                "probability": 92,
+                "readiness_score": 96,
+                "status": "HIGH"
+            },
+            {
+                "completed_certifications": [
+                    "Microsoft Azure Fundamentals",
+                    "Power BI Certification",
+                    "SQL and Database Certification",
+                    "Machine Learning Fundamentals",
+                    "AWS Certified Cloud Practitioner",
+                    "Python Programming Certification",
+                    "Git and GitHub Certification",
+                    "Web Development Certification",
+                    "Java Programming Certification",
+                    "Docker Fundamentals"
+                ],
+                "probability": 92,
+                "readiness_score": 100,
+                "status": "HIGH"
+            },
+            {
+                "completed_certifications": [
+                    "Microsoft Azure Fundamentals",
+                    "Power BI Certification",
+                    "SQL and Database Certification",
+                    "Machine Learning Fundamentals",
+                    "AWS Certified Cloud Practitioner",
+                    "Python Programming Certification",
+                    "Git and GitHub Certification",
+                    "Web Development Certification",
+                    "Java Programming Certification",
+                    "Docker Fundamentals"
+                ],
+                "probability": 92,
+                "readiness_score": 89,
+                "status": "HIGH"
+            },
+            {
+                "completed_certifications": [
+                    "Microsoft Azure Fundamentals",
+                    "Power BI Certification",
+                    "SQL and Database Certification",
+                    "Machine Learning Fundamentals",
+                    "AWS Certified Cloud Practitioner",
+                    "Python Programming Certification",
+                    "Git and GitHub Certification",
+                    "Web Development Certification",
+                    "Java Programming Certification",
+                    "Docker Fundamentals",
+                    "Cybersecurity Fundamentals",
+                    "Cloud Computing Fundamentals",
+                    "Data Structures and Algorithms"
+                ],
+                "probability": 92,
+                "readiness_score": 95,
+                "status": "HIGH"
+            },
+            {
+                "completed_certifications": [
+                    "Microsoft Azure Fundamentals",
+                    "Power BI Certification",
+                    "SQL and Database Certification",
+                    "Machine Learning Fundamentals",
+                    "AWS Certified Cloud Practitioner",
+                    "Python Programming Certification",
+                    "Git and GitHub Certification",
+                    "Web Development Certification",
+                    "Java Programming Certification",
+                    "Docker Fundamentals",
+                    "Cybersecurity Fundamentals",
+                    "Cloud Computing Fundamentals",
+                    "Data Structures and Algorithms",
+                    "Linux Fundamentals"
+                ],
+                "probability": 92,
+                "readiness_score": 97,
+                "status": "HIGH"
+            },
+            {
+                "completed_certifications": [
+                    "Microsoft Azure Fundamentals",
+                    "Power BI Certification",
+                    "SQL and Database Certification",
+                    "Machine Learning Fundamentals",
+                    "AWS Certified Cloud Practitioner",
+                    "Python Programming Certification",
+                    "Git and GitHub Certification",
+                    "Web Development Certification",
+                    "Java Programming Certification",
+                    "Docker Fundamentals",
+                    "Cybersecurity Fundamentals",
+                    "Cloud Computing Fundamentals",
+                    "Data Structures and Algorithms",
+                    "Linux Fundamentals",
+                    "API Development with Python"
+                ],
+                "probability": 92,
+                "readiness_score": 99,
+                "status": "HIGH"
+            },
+            {
+                "probability": 92,
+                "readiness_score": 100,
+                "status": "HIGH",
+                "completed_certifications": [
+                    "Microsoft Azure Fundamentals",
+                    "Power BI Certification",
+                    "SQL and Database Certification",
+                    "Machine Learning Fundamentals",
+                    "AWS Certified Cloud Practitioner",
+                    "Python Programming Certification",
+                    "Git and GitHub Certification",
+                    "Web Development Certification",
+                    "Java Programming Certification",
+                    "Docker Fundamentals",
+                    "Cybersecurity Fundamentals",
+                    "Cloud Computing Fundamentals",
+                    "Data Structures and Algorithms",
+                    "Linux Fundamentals",
+                    "API Development with Python",
+                    "CYBER SECURITY"
+                ]
+            }
+        ],
+        "certification": "Microsoft Azure Fundamentals, Power BI Certification, SQL and Database Certification, Machine Learning Fundamentals, AWS Certified Cloud Practitioner, Python Programming Certification, Git and GitHub Certification, Web Development Certification, Java Programming Certification, Docker Fundamentals",
+        "communication_score": 78.0,
+        "logical_score": 88.0,
+        "quantitative_score": 89.0,
+        "technical_score": 87,
+        "tenth_percentage": 89.0,
+        "twelfth_percentage": 98.0,
+        "verbal_score": 89.0,
+        "recommendations": [
+            "FastAPI Backend Development",
+            "React Frontend Development",
+            "AWS Solutions Architect Associate",
+            "Google Cloud Digital Leader",
+            "DevOps Fundamentals"
+        ],
+        "next_recommendations": [
+            "FastAPI Backend Development",
+            "React Frontend Development",
+            "AWS Solutions Architect Associate",
+            "Google Cloud Digital Leader",
+            "DevOps Fundamentals"
+        ],
+        "total_improvement": 12,
+        "improvement_value": 12
+    }
+]

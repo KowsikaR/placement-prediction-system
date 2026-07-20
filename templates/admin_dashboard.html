@@ -1,0 +1,1132 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Admin Dashboard | Smart Placement System</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/style.css') }}"
+    >
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+    <style>
+        .admin-table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .admin-student-table {
+            min-width: 1450px;
+        }
+
+        .certification-list,
+        .company-list {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 5px;
+        }
+
+        .report-action-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+
+            min-width: 115px;
+            padding: 9px 13px;
+
+            border: none;
+            border-radius: 9px;
+
+            color: white;
+            text-decoration: none;
+
+            font-size: 12px;
+            font-weight: 700;
+
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .report-action-button:hover {
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .view-report-button {
+            background: #2563eb;
+        }
+
+        .view-report-button:hover {
+            background: #1d4ed8;
+        }
+
+        .download-pdf-button {
+            background: #16a34a;
+        }
+
+        .download-pdf-button:hover {
+            background: #15803d;
+        }
+
+        .disabled-report-button {
+            opacity: 0.65;
+            cursor: not-allowed;
+        }
+
+        .disabled-report-button:hover {
+            transform: none;
+        }
+
+        .admin-dashboard-container {
+            width: min(96%, 1600px);
+            margin: 0 auto;
+        }
+        .admin-content-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 310px;
+            gap: 24px;
+            align-items: start;
+        }
+        .admin-main-panel,
+        .admin-side-panel {
+            min-width: 0;
+        }
+        .admin-main-panel {
+            overflow: hidden;
+        }
+        .admin-table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+            border-radius: 16px;
+            scrollbar-width: thin;
+        }
+        .admin-student-table {
+            width: 100%;
+            min-width: 1420px;
+            border-collapse: separate;
+            border-spacing: 0;
+        }
+        .admin-student-table th,
+        .admin-student-table td {
+            vertical-align: middle;
+            white-space: normal;
+        }
+        .admin-student-table th:first-child,
+        .admin-student-table td:first-child {
+            position: sticky;
+            left: 0;
+            z-index: 2;
+            background: white;
+        }
+        .admin-student-table thead th:first-child {
+            z-index: 3;
+        }
+        .certification-list,
+        .company-list {
+            max-height: 150px;
+            overflow-y: auto;
+            padding-right: 4px;
+        }
+        .report-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            min-width: 130px;
+        }
+        .report-action-button {
+            width: 100%;
+            min-width: 128px;
+            box-shadow: 0 6px 16px rgba(15, 23, 42, 0.10);
+        }
+        @media (max-width: 1180px) {
+            .admin-content-grid {
+                grid-template-columns: 1fr;
+            }
+            .admin-side-panel {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 18px;
+            }
+        }
+        @media (max-width: 720px) {
+            .admin-dashboard-container {
+                width: 94%;
+            }
+            .admin-panel-header,
+            .dashboard-welcome-section {
+                align-items: stretch;
+                flex-direction: column;
+            }
+            .admin-search-box {
+                width: 100%;
+            }
+            .admin-side-panel {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body class="admin-dashboard-page">
+
+<header class="dashboard-header">
+
+    <div class="dashboard-brand">
+
+        <div class="brand-icon">
+            <i class="fa-solid fa-graduation-cap"></i>
+        </div>
+
+        <div>
+            <h1>Smart Placement System</h1>
+            <p>Admin Dashboard</p>
+        </div>
+
+    </div>
+
+    <div class="dashboard-header-actions">
+
+        <div class="admin-profile">
+
+            <div class="profile-avatar">
+                <i class="fa-solid fa-user-shield"></i>
+            </div>
+
+            <div class="profile-details">
+                <span>Administrator</span>
+                <small>Placement Management</small>
+            </div>
+
+        </div>
+
+        <a
+            href="{{ url_for('index') }}"
+            class="logout-button"
+        >
+            <i class="fa-solid fa-right-from-bracket"></i>
+            Logout
+        </a>
+
+    </div>
+
+</header>
+
+
+<main class="admin-dashboard-container">
+
+    <section class="dashboard-welcome-section">
+
+        <div>
+
+            <span class="section-label">
+                ADMIN PANEL
+            </span>
+
+            <h2>Placement Overview</h2>
+
+            <p>
+                View student placement readiness, prediction results,
+                certifications and eligible companies from one dashboard.
+            </p>
+
+        </div>
+
+        <div class="dashboard-date">
+            <i class="fa-regular fa-calendar"></i>
+            <span id="currentDate"></span>
+        </div>
+
+    </section>
+
+
+    <section class="admin-statistics-grid">
+
+        <article class="admin-stat-card">
+
+            <div class="stat-card-icon students-icon">
+                <i class="fa-solid fa-users"></i>
+            </div>
+
+            <div class="stat-card-content">
+
+                <p>Total Students</p>
+
+                <h3>
+                    {{ total_students | default(0, true) }}
+                </h3>
+
+                <span>
+                    Registered student profiles
+                </span>
+
+            </div>
+
+        </article>
+
+
+        <article class="admin-stat-card">
+
+            <div class="stat-card-icon high-icon">
+                <i class="fa-solid fa-arrow-trend-up"></i>
+            </div>
+
+            <div class="stat-card-content">
+
+                <p>High Placement Chance</p>
+
+                <h3>
+                    {{ high_chance_count | default(0, true) }}
+                </h3>
+
+                <span>
+                    Students with strong readiness
+                </span>
+
+            </div>
+
+        </article>
+
+
+        <article class="admin-stat-card">
+
+            <div class="stat-card-icon medium-icon">
+                <i class="fa-solid fa-chart-line"></i>
+            </div>
+
+            <div class="stat-card-content">
+
+                <p>Medium Placement Chance</p>
+
+                <h3>
+                    {{ medium_chance_count | default(0, true) }}
+                </h3>
+
+                <span>
+                    Students needing improvement
+                </span>
+
+            </div>
+
+        </article>
+
+
+        <article class="admin-stat-card">
+
+            <div class="stat-card-icon low-icon">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+            </div>
+
+            <div class="stat-card-content">
+
+                <p>Low Placement Chance</p>
+
+                <h3>
+                    {{ low_chance_count | default(0, true) }}
+                </h3>
+
+                <span>
+                    Students requiring guidance
+                </span>
+
+            </div>
+
+        </article>
+
+    </section>
+
+
+    <section class="admin-content-grid">
+
+        <div class="admin-main-panel">
+
+            <div class="admin-panel-header">
+
+                <div>
+
+                    <span class="section-label">
+                        STUDENT RECORDS
+                    </span>
+
+                    <h3>
+                        Placement Readiness Details
+                    </h3>
+
+                </div>
+
+                <div class="admin-search-box">
+
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                    <input
+                        type="text"
+                        id="studentSearch"
+                        placeholder="Search by name, roll number or department"
+                        autocomplete="off"
+                    >
+
+                </div>
+
+            </div>
+
+
+            <div class="admin-table-wrapper">
+
+                <table
+                    class="admin-student-table"
+                    id="studentTable"
+                >
+
+                    <thead>
+
+                    <tr>
+
+                        <th>Student</th>
+
+                        <th>Roll Number</th>
+
+                        <th>Department</th>
+
+                        <th>CGPA</th>
+
+                        <th>Probability</th>
+
+                        <th>Readiness Score</th>
+
+                        <th>Completed Certifications</th>
+
+                        <th>Status</th>
+
+                        <th>Eligible Companies</th>
+
+                        <th>View Report</th>
+
+                        <th>Download PDF</th>
+
+                    </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+                    {% if students %}
+
+                        {% for student in students %}
+
+                            <tr>
+
+                                <td>
+
+                                    <div class="student-table-profile">
+
+                                        <div class="student-avatar">
+
+                                            {{ student.name[0] | upper
+                                               if student.name
+                                               else 'S'
+                                            }}
+
+                                        </div>
+
+                                        <div>
+
+                                            <strong>
+                                                {{ student.name
+                                                   | default(
+                                                       'Student',
+                                                       true
+                                                   )
+                                                }}
+                                            </strong>
+
+                                            <small>
+                                                {{ student.email
+                                                   | default(
+                                                       'No email',
+                                                       true
+                                                   )
+                                                }}
+                                            </small>
+
+                                        </div>
+
+                                    </div>
+
+                                </td>
+
+
+                                <td>
+
+                                    {{ student.roll_no
+                                       | default('-', true)
+                                    }}
+
+                                </td>
+
+
+                                <td>
+
+                                    {{ student.department
+                                       | default('-', true)
+                                    }}
+
+                                </td>
+
+
+                                <td>
+
+                                    {{ student.pg_cgpa
+                                       | default(
+                                           student.cgpa
+                                           | default('-', true),
+                                           true
+                                       )
+                                    }}
+
+                                </td>
+
+
+                                <td>
+
+                                    <div class="probability-cell">
+
+                                        <strong>
+
+                                            {{ student.probability
+                                               | default(0, true)
+                                            }}%
+
+                                        </strong>
+
+                                        <div class="mini-progress-bar">
+
+                                            <span
+                                                style="
+                                                    width:
+                                                    {{ student.probability
+                                                       | default(0, true)
+                                                    }}%;
+                                                "
+                                            >
+                                            </span>
+
+                                        </div>
+
+                                    </div>
+
+                                </td>
+
+
+                                <td>
+
+                                    <strong>
+
+                                        {{ student.readiness_score
+                                           | default(0, true)
+                                        }}/100
+
+                                    </strong>
+
+                                </td>
+
+
+                                <td>
+
+                                    {% if student.completed_certifications %}
+
+                                        <div class="certification-list">
+
+                                            {% if student.completed_certifications is string %}
+
+                                                <span
+                                                    class="
+                                                        placement-status-badge
+                                                        status-high
+                                                    "
+                                                >
+                                                    {{ student.completed_certifications }}
+                                                </span>
+
+                                            {% else %}
+
+                                                {% for certificate in student.completed_certifications %}
+
+                                                    <span
+                                                        class="
+                                                            placement-status-badge
+                                                            status-high
+                                                        "
+                                                    >
+                                                        {{ certificate }}
+                                                    </span>
+
+                                                {% endfor %}
+
+                                            {% endif %}
+
+                                        </div>
+
+                                    {% else %}
+
+                                        <span
+                                            class="
+                                                placement-status-badge
+                                                status-pending
+                                            "
+                                        >
+                                            No Certifications
+                                        </span>
+
+                                    {% endif %}
+
+                                </td>
+
+
+                                <td>
+
+                                    {% set placement_status =
+                                        student.status
+                                        | default(
+                                            'Not Analysed',
+                                            true
+                                        )
+                                    %}
+
+                                    <span class="
+                                        placement-status-badge
+
+                                        {% if placement_status | lower == 'high' %}
+                                            status-high
+
+                                        {% elif placement_status | lower == 'medium' %}
+                                            status-medium
+
+                                        {% elif placement_status | lower == 'low' %}
+                                            status-low
+
+                                        {% else %}
+                                            status-pending
+
+                                        {% endif %}
+                                    ">
+
+                                        {{ placement_status }}
+
+                                    </span>
+
+                                </td>
+
+
+                                <td>
+
+                                    {% if student.eligible_companies %}
+
+                                        <div class="company-list">
+
+                                            {% if student.eligible_companies is string %}
+
+                                                <span
+                                                    class="
+                                                        placement-status-badge
+                                                        status-medium
+                                                    "
+                                                >
+                                                    {{ student.eligible_companies }}
+                                                </span>
+
+                                            {% else %}
+
+                                                {% for company in student.eligible_companies %}
+
+                                                    <span
+                                                        class="
+                                                            placement-status-badge
+                                                            status-medium
+                                                        "
+                                                    >
+                                                        {{ company }}
+                                                    </span>
+
+                                                {% endfor %}
+
+                                            {% endif %}
+
+                                        </div>
+
+                                    {% else %}
+
+                                        <span
+                                            class="
+                                                placement-status-badge
+                                                status-pending
+                                            "
+                                        >
+                                            No Companies
+                                        </span>
+
+                                    {% endif %}
+
+                                </td>
+
+
+                                <td>
+                                    <a
+                                        href="{{ url_for('student_report', roll_no=student.roll_no) }}"
+                                        class="report-action-button view-report-button"
+                                    >
+                                        <i class="fa-solid fa-eye"></i>
+                                        View Report
+                                    </a>
+
+                                </td>
+
+
+                                <td>
+                                    <a
+                                        href="{{ url_for('download_student_report', roll_no=student.roll_no) }}"
+                                        class="report-action-button download-pdf-button"
+                                    >
+                                        <i class="fa-solid fa-file-pdf"></i>
+                                        Download PDF
+                                    </a>
+
+                                </td>
+
+                            </tr>
+
+                        {% endfor %}
+
+                    {% else %}
+
+                        <tr class="empty-student-row">
+
+                            <td colspan="11">
+
+                                <div class="admin-empty-state">
+
+                                    <div class="empty-state-icon">
+
+                                        <i class="fa-solid fa-folder-open"></i>
+
+                                    </div>
+
+                                    <h4>
+                                        No Student Records Available
+                                    </h4>
+
+                                    <p>
+                                        Student details will appear here
+                                        after profiles and predictions
+                                        are submitted.
+                                    </p>
+
+                                </div>
+
+                            </td>
+
+                        </tr>
+
+                    {% endif %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+            <div
+                class="admin-no-search-result"
+                id="noSearchResult"
+                hidden
+            >
+
+                <i class="fa-solid fa-magnifying-glass"></i>
+
+                <p>
+                    No matching student records found.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <aside class="admin-side-panel">
+
+            <div class="admin-side-card">
+
+                <div class="side-card-heading">
+
+                    <div class="side-card-icon">
+                        <i class="fa-solid fa-chart-pie"></i>
+                    </div>
+
+                    <div>
+
+                        <span class="section-label">
+                            ANALYSIS
+                        </span>
+
+                        <h3>
+                            Placement Distribution
+                        </h3>
+
+                    </div>
+
+                </div>
+
+
+                <div class="placement-distribution-list">
+
+                    <div class="distribution-item">
+
+                        <div class="distribution-heading">
+
+                            <span>
+
+                                <span
+                                    class="
+                                        distribution-dot
+                                        high-dot
+                                    "
+                                >
+                                </span>
+
+                                High
+
+                            </span>
+
+                            <strong>
+                                {{ high_chance_count
+                                   | default(0, true)
+                                }}
+                            </strong>
+
+                        </div>
+
+                        <div class="distribution-progress">
+
+                            <span
+                                class="high-progress"
+                                style="
+                                    width:
+                                    {{ high_percentage
+                                       | default(0, true)
+                                    }}%;
+                                "
+                            >
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="distribution-item">
+
+                        <div class="distribution-heading">
+
+                            <span>
+
+                                <span
+                                    class="
+                                        distribution-dot
+                                        medium-dot
+                                    "
+                                >
+                                </span>
+
+                                Medium
+
+                            </span>
+
+                            <strong>
+                                {{ medium_chance_count
+                                   | default(0, true)
+                                }}
+                            </strong>
+
+                        </div>
+
+                        <div class="distribution-progress">
+
+                            <span
+                                class="medium-progress"
+                                style="
+                                    width:
+                                    {{ medium_percentage
+                                       | default(0, true)
+                                    }}%;
+                                "
+                            >
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="distribution-item">
+
+                        <div class="distribution-heading">
+
+                            <span>
+
+                                <span
+                                    class="
+                                        distribution-dot
+                                        low-dot
+                                    "
+                                >
+                                </span>
+
+                                Low
+
+                            </span>
+
+                            <strong>
+                                {{ low_chance_count
+                                   | default(0, true)
+                                }}
+                            </strong>
+
+                        </div>
+
+                        <div class="distribution-progress">
+
+                            <span
+                                class="low-progress"
+                                style="
+                                    width:
+                                    {{ low_percentage
+                                       | default(0, true)
+                                    }}%;
+                                "
+                            >
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="admin-side-card">
+
+                <div class="side-card-heading">
+
+                    <div class="side-card-icon">
+                        <i class="fa-solid fa-bolt"></i>
+                    </div>
+
+                    <div>
+
+                        <span class="section-label">
+                            QUICK SUMMARY
+                        </span>
+
+                        <h3>
+                            System Information
+                        </h3>
+
+                    </div>
+
+                </div>
+
+
+                <div class="system-information-list">
+
+                    <div class="system-information-item">
+
+                        <span>
+                            Machine Learning Model
+                        </span>
+
+                        <strong>
+                            Logistic Regression
+                        </strong>
+
+                    </div>
+
+
+                    <div class="system-information-item">
+
+                        <span>
+                            Model Accuracy
+                        </span>
+
+                        <strong>
+                            83.72%
+                        </strong>
+
+                    </div>
+
+
+                    <div class="system-information-item">
+
+                        <span>
+                            Prediction Categories
+                        </span>
+
+                        <strong>
+                            High, Medium, Low
+                        </strong>
+
+                    </div>
+
+
+                    <div class="system-information-item">
+
+                        <span>
+                            System Status
+                        </span>
+
+                        <strong class="system-active-status">
+
+                            <span></span>
+
+                            Active
+
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </aside>
+
+    </section>
+
+</main>
+
+
+<script>
+    document.addEventListener(
+        "DOMContentLoaded",
+        function () {
+
+            const currentDateElement =
+                document.getElementById(
+                    "currentDate"
+                );
+
+            const studentSearch =
+                document.getElementById(
+                    "studentSearch"
+                );
+
+            const studentTable =
+                document.getElementById(
+                    "studentTable"
+                );
+
+            const noSearchResult =
+                document.getElementById(
+                    "noSearchResult"
+                );
+
+            const currentDate =
+                new Date();
+
+            const formattedDate =
+                currentDate.toLocaleDateString(
+                    "en-IN",
+                    {
+                        day: "2-digit",
+                        month: "long",
+                        year: "numeric"
+                    }
+                );
+
+            if (currentDateElement) {
+
+                currentDateElement.textContent =
+                    formattedDate;
+
+            }
+
+
+            if (studentSearch && studentTable) {
+
+                studentSearch.addEventListener(
+                    "input",
+                    function () {
+
+                        const searchValue =
+                            studentSearch
+                                .value
+                                .toLowerCase()
+                                .trim();
+
+                        const tableRows =
+                            studentTable.querySelectorAll(
+                                "tbody tr:not(.empty-student-row)"
+                            );
+
+                        let visibleRows = 0;
+
+                        tableRows.forEach(
+                            function (row) {
+
+                                const rowContent =
+                                    row.textContent
+                                        .toLowerCase();
+
+                                const isMatching =
+                                    rowContent.includes(
+                                        searchValue
+                                    );
+
+                                row.style.display =
+                                    isMatching
+                                        ? ""
+                                        : "none";
+
+                                if (isMatching) {
+                                    visibleRows++;
+                                }
+
+                            }
+                        );
+
+                        if (noSearchResult) {
+
+                            noSearchResult.hidden =
+                                visibleRows !== 0 ||
+                                searchValue === "" ||
+                                tableRows.length === 0;
+
+                        }
+
+                    }
+                );
+
+            }
+
+        }
+    );
+</script>
+
+</body>
+
+</html>

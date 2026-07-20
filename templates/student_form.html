@@ -1,0 +1,1993 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Details | Smart Placement System</title>
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
+
+        :root {
+            --primary: #5b5cf0;
+            --primary-dark: #4344c9;
+            --secondary: #8b5cf6;
+            --success: #16a34a;
+            --danger: #dc2626;
+            --warning: #f59e0b;
+            --text-dark: #182033;
+            --text-light: #667085;
+            --border: #dfe4ee;
+            --white: #ffffff;
+            --background: #f4f6fb;
+        }
+
+        body {
+            min-height: 100vh;
+            background:
+                radial-gradient(circle at top left, #e9e7ff, transparent 40%),
+                radial-gradient(circle at bottom right, #dbeafe, transparent 35%),
+                var(--background);
+            color: var(--text-dark);
+        }
+
+        .top-header {
+            width: 100%;
+            padding: 18px 7%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid rgba(220, 225, 235, 0.9);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 20px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            box-shadow: 0 10px 25px rgba(91, 92, 240, 0.28);
+        }
+
+        .brand h1 {
+            font-size: 19px;
+            margin-bottom: 2px;
+        }
+
+        .brand p {
+            color: var(--text-light);
+            font-size: 12px;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .header-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 15px;
+            border-radius: 10px;
+            color: var(--text-dark);
+            text-decoration: none;
+            background: #f0f2f8;
+            border: 1px solid var(--border);
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.25s;
+        }
+
+        .header-button:hover {
+            transform: translateY(-2px);
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .page-container {
+            width: min(1180px, 92%);
+            margin: 32px auto 55px;
+        }
+
+        .page-heading {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        .page-heading span {
+            display: inline-block;
+            padding: 7px 14px;
+            border-radius: 30px;
+            background: #e9e7ff;
+            color: var(--primary);
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 0.8px;
+            margin-bottom: 12px;
+        }
+
+        .page-heading h2 {
+            font-size: clamp(28px, 4vw, 40px);
+            margin-bottom: 10px;
+        }
+
+        .page-heading p {
+            max-width: 680px;
+            margin: auto;
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        .form-progress {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            margin-bottom: 22px;
+        }
+
+        .progress-item {
+            background: rgba(255, 255, 255, 0.85);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .progress-number {
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #ececff;
+            color: var(--primary);
+            font-weight: 800;
+        }
+
+        .progress-item strong {
+            display: block;
+            font-size: 13px;
+        }
+
+        .progress-item small {
+            color: var(--text-light);
+            font-size: 11px;
+        }
+
+        .form-card {
+            border-radius: 24px;
+            background: rgba(255, 255, 255, 0.94);
+            border: 1px solid rgba(220, 225, 235, 0.95);
+            box-shadow: 0 24px 60px rgba(31, 41, 55, 0.1);
+            overflow: hidden;
+        }
+
+        .form-banner {
+            padding: 24px 30px;
+            color: white;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .form-banner h3 {
+            font-size: 22px;
+            margin-bottom: 5px;
+        }
+
+        .form-banner p {
+            opacity: 0.87;
+            font-size: 13px;
+        }
+
+        .form-banner-icon {
+            width: 58px;
+            height: 58px;
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.16);
+            font-size: 25px;
+        }
+
+        .form-content {
+            padding: 30px;
+        }
+
+        .message {
+            margin-bottom: 20px;
+            padding: 13px 15px;
+            border-radius: 10px;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .error-message {
+            color: #991b1b;
+            background: #fee2e2;
+            border: 1px solid #fecaca;
+        }
+
+        .section-card {
+            padding: 24px;
+            border-radius: 18px;
+            border: 1px solid var(--border);
+            background: #ffffff;
+            margin-bottom: 22px;
+        }
+
+        .section-heading {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding-bottom: 17px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #edf0f5;
+        }
+
+        .section-heading-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 13px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            background: #ececff;
+            font-size: 17px;
+        }
+
+        .section-heading h3 {
+            font-size: 18px;
+            margin-bottom: 3px;
+        }
+
+        .section-heading p {
+            color: var(--text-light);
+            font-size: 12px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            font-size: 13px;
+            font-weight: 700;
+            color: #344054;
+        }
+
+        .required {
+            color: var(--danger);
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-wrapper > i {
+            position: absolute;
+            top: 50%;
+            left: 14px;
+            transform: translateY(-50%);
+            color: #98a2b3;
+            pointer-events: none;
+        }
+
+        .input-control,
+        .select-control {
+            width: 100%;
+            height: 48px;
+            padding: 0 14px;
+            border-radius: 11px;
+            border: 1px solid var(--border);
+            background: #fbfcfe;
+            color: var(--text-dark);
+            outline: none;
+            font-size: 14px;
+            transition: 0.2s;
+        }
+
+        .input-wrapper .input-control,
+        .input-wrapper .select-control {
+            padding-left: 42px;
+        }
+
+        .input-control:focus,
+        .select-control:focus {
+            border-color: var(--primary);
+            background: white;
+            box-shadow: 0 0 0 4px rgba(91, 92, 240, 0.1);
+        }
+
+        .input-control:disabled {
+            color: #667085;
+            background: #eef1f6;
+            cursor: not-allowed;
+        }
+
+        .field-note {
+            color: var(--text-light);
+            font-size: 11px;
+            line-height: 1.4;
+        }
+
+        .technical-note {
+            display: none;
+            padding: 10px 12px;
+            border-radius: 9px;
+            color: #92400e;
+            background: #fef3c7;
+            border: 1px solid #fde68a;
+            font-size: 12px;
+        }
+
+        .multi-select-box {
+            position: relative;
+        }
+
+        .multi-select-button {
+            width: 100%;
+            min-height: 48px;
+            padding: 11px 14px;
+            border-radius: 11px;
+            border: 1px solid var(--border);
+            background: #fbfcfe;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            text-align: left;
+            color: var(--text-dark);
+        }
+
+        .multi-select-button:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(91, 92, 240, 0.1);
+        }
+
+        .multi-select-text {
+            flex: 1;
+            color: #667085;
+            font-size: 14px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .multi-select-menu {
+            position: absolute;
+            top: calc(100% + 8px);
+            left: 0;
+            right: 0;
+            z-index: 50;
+            max-height: 270px;
+            overflow-y: auto;
+            padding: 10px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            background: white;
+            box-shadow: 0 18px 40px rgba(31, 41, 55, 0.15);
+            display: none;
+        }
+
+        .multi-select-menu.open {
+            display: block;
+        }
+
+        .multi-option {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px;
+            border-radius: 9px;
+            cursor: pointer;
+            font-size: 13px;
+        }
+
+        .multi-option:hover {
+            background: #f4f4ff;
+        }
+
+        .multi-option input {
+            width: 17px;
+            height: 17px;
+            accent-color: var(--primary);
+        }
+
+        .selected-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+            margin-top: 10px;
+        }
+
+        .selected-tag {
+            display: inline-flex;
+            align-items: center;
+            padding: 6px 9px;
+            border-radius: 20px;
+            color: var(--primary-dark);
+            background: #ececff;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .custom-entry {
+            display: none;
+            margin-top: 10px;
+        }
+
+        .score-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .score-card {
+            padding: 17px;
+            border-radius: 14px;
+            border: 1px solid var(--border);
+            background: linear-gradient(180deg, #ffffff, #fafbff);
+        }
+
+        .score-card label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 11px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .score-card label i {
+            color: var(--primary);
+        }
+
+        .score-card .input-control {
+            height: 44px;
+        }
+
+        .form-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 14px;
+            padding-top: 6px;
+        }
+
+        .clear-button,
+        .submit-button {
+            border: none;
+            border-radius: 11px;
+            padding: 13px 21px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 700;
+            transition: 0.25s;
+        }
+
+        .clear-button {
+            color: #475467;
+            background: #eef1f6;
+            border: 1px solid var(--border);
+        }
+
+        .submit-button {
+            color: white;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            box-shadow: 0 11px 25px rgba(91, 92, 240, 0.25);
+        }
+
+        .clear-button:hover,
+        .submit-button:hover {
+            transform: translateY(-2px);
+        }
+
+        .submit-button:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .loading-spinner {
+            display: none;
+            width: 17px;
+            height: 17px;
+            border-radius: 50%;
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            border-top-color: white;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        @media (max-width: 900px) {
+            .form-progress {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .score-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 680px) {
+            .top-header {
+                padding: 14px 4%;
+            }
+
+            .brand p {
+                display: none;
+            }
+
+            .header-button span {
+                display: none;
+            }
+
+            .page-container {
+                width: 94%;
+                margin-top: 22px;
+            }
+
+            .form-content,
+            .form-banner {
+                padding: 20px;
+            }
+
+            .form-grid,
+            .score-grid,
+            .form-progress {
+                grid-template-columns: 1fr;
+            }
+
+            .form-actions {
+                flex-direction: column-reverse;
+            }
+
+            .clear-button,
+            .submit-button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="top-header">
+    <div class="brand">
+        <div class="brand-icon">
+            <i class="fa-solid fa-graduation-cap"></i>
+        </div>
+
+        <div>
+            <h1>Smart Placement System</h1>
+            <p>Student Placement Readiness Platform</p>
+        </div>
+    </div>
+
+    <div class="header-actions">
+        <a href="{{ url_for('student_dashboard') }}" class="header-button">
+            <i class="fa-solid fa-chart-pie"></i>
+            <span>Dashboard</span>
+        </a>
+
+        <a href="{{ url_for('logout') }}" class="header-button">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            <span>Logout</span>
+        </a>
+    </div>
+</header>
+
+<main class="page-container">
+
+    <section class="page-heading">
+        <span>STUDENT PROFILE</span>
+        <h2>Placement Readiness Assessment</h2>
+        <p>
+            Enter your academic, skill and aptitude details to calculate your
+            placement probability, readiness score and eligible companies.
+        </p>
+    </section>
+
+    <section class="form-progress">
+        <div class="progress-item">
+            <div class="progress-number">1</div>
+            <div>
+                <strong>Personal Details</strong>
+                <small>Basic information</small>
+            </div>
+        </div>
+
+        <div class="progress-item">
+            <div class="progress-number">2</div>
+            <div>
+                <strong>Academic Details</strong>
+                <small>Educational scores</small>
+            </div>
+        </div>
+
+        <div class="progress-item">
+            <div class="progress-number">3</div>
+            <div>
+                <strong>Skills</strong>
+                <small>Skills and certificates</small>
+            </div>
+        </div>
+
+        <div class="progress-item">
+            <div class="progress-number">4</div>
+            <div>
+                <strong>Assessment</strong>
+                <small>Aptitude scores</small>
+            </div>
+        </div>
+    </section>
+
+    <section class="form-card">
+
+        <div class="form-banner">
+            <div>
+                <h3>Student Details Form</h3>
+                <p>Complete all required fields before generating the prediction.</p>
+            </div>
+
+            <div class="form-banner-icon">
+                <i class="fa-solid fa-user-graduate"></i>
+            </div>
+        </div>
+
+        <div class="form-content">
+
+            {% if error_message %}
+                <div class="message error-message">
+                    <i class="fa-solid fa-circle-exclamation"></i>
+                    {{ error_message }}
+                </div>
+            {% endif %}
+
+            <form
+                id="studentForm"
+                method="POST"
+                action="{{ url_for('student_form') }}"
+                autocomplete="off"
+            >
+
+                <!-- PERSONAL INFORMATION -->
+
+                <section class="section-card">
+                    <div class="section-heading">
+                        <div class="section-heading-icon">
+                            <i class="fa-solid fa-user"></i>
+                        </div>
+
+                        <div>
+                            <h3>Personal Information</h3>
+                            <p>Enter the student's basic details.</p>
+                        </div>
+                    </div>
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label for="name">
+                                Student Name <span class="required">*</span>
+                            </label>
+
+                            <div class="input-wrapper">
+                                <i class="fa-regular fa-user"></i>
+
+                                <input
+                                    type="text"
+                                    id="name"
+                                    name="name"
+                                    class="input-control"
+                                    placeholder="Enter student name"
+                                    value="{{ student.get('name', '') if student else '' }}"
+                                    required
+                                >
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="roll_no">
+                                Roll Number <span class="required">*</span>
+                            </label>
+
+                            <div class="input-wrapper">
+                                <i class="fa-solid fa-id-card"></i>
+
+                                <input
+                                    type="text"
+                                    id="roll_no"
+                                    name="roll_no"
+                                    class="input-control"
+                                    placeholder="Enter roll number"
+                                    value="{{ student.get('roll_no', '') if student else '' }}"
+                                    required
+                                >
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">
+                                Email Address <span class="required">*</span>
+                            </label>
+
+                            <div class="input-wrapper">
+                                <i class="fa-regular fa-envelope"></i>
+
+                                <input
+                                    type="email"
+                                    id="email"
+                                    name="email"
+                                    class="input-control"
+                                    placeholder="Enter email address"
+                                    value="{{ student.get('email', '') if student else '' }}"
+                                    required
+                                >
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="department">
+                                Department / Course <span class="required">*</span>
+                            </label>
+
+                            <div class="input-wrapper">
+                                <i class="fa-solid fa-building-columns"></i>
+
+                                <select
+                                    id="department"
+                                    name="department"
+                                    class="select-control"
+                                    required
+                                >
+                                    <option value="">Select department</option>
+
+                                    {% set selected_department =
+                                        student.get('department', '')
+                                        if student else ''
+                                    %}
+
+                                    <option value="M.Sc Computer Science"
+                                        {% if selected_department == 'M.Sc Computer Science' %}selected{% endif %}>
+                                        M.Sc Computer Science
+                                    </option>
+
+                                    <option value="M.Sc Software Systems"
+                                        {% if selected_department == 'M.Sc Software Systems' %}selected{% endif %}>
+                                        M.Sc Software Systems
+                                    </option>
+
+                                    <option value="M.Sc Information Technology"
+                                        {% if selected_department == 'M.Sc Information Technology' %}selected{% endif %}>
+                                        M.Sc Information Technology
+                                    </option>
+
+                                    <option value="MCA"
+                                        {% if selected_department == 'MCA' %}selected{% endif %}>
+                                        MCA
+                                    </option>
+
+                                    <option value="B.Sc Computer Science"
+                                        {% if selected_department == 'B.Sc Computer Science' %}selected{% endif %}>
+                                        B.Sc Computer Science
+                                    </option>
+
+                                    <option value="B.Sc Computer Technology"
+                                        {% if selected_department == 'B.Sc Computer Technology' %}selected{% endif %}>
+                                        B.Sc Computer Technology
+                                    </option>
+
+                                    <option value="BCA"
+                                        {% if selected_department == 'BCA' %}selected{% endif %}>
+                                        BCA
+                                    </option>
+
+                                    <option value="B.Sc Information Technology"
+                                        {% if selected_department == 'B.Sc Information Technology' %}selected{% endif %}>
+                                        B.Sc Information Technology
+                                    </option>
+
+                                    <option value="B.Sc Artificial Intelligence and Data Science"
+                                        {% if selected_department == 'B.Sc Artificial Intelligence and Data Science' %}selected{% endif %}>
+                                        B.Sc Artificial Intelligence and Data Science
+                                    </option>
+
+                                    <option value="B.Com General"
+                                        {% if selected_department == 'B.Com General' %}selected{% endif %}>
+                                        B.Com General
+                                    </option>
+
+                                    <option value="B.Com Computer Applications"
+                                        {% if selected_department == 'B.Com Computer Applications' %}selected{% endif %}>
+                                        B.Com Computer Applications
+                                    </option>
+
+                                    <option value="B.Com Professional Accounting"
+                                        {% if selected_department == 'B.Com Professional Accounting' %}selected{% endif %}>
+                                        B.Com Professional Accounting
+                                    </option>
+
+                                    <option value="B.Com Accounting and Finance"
+                                        {% if selected_department == 'B.Com Accounting and Finance' %}selected{% endif %}>
+                                        B.Com Accounting and Finance
+                                    </option>
+
+                                    <option value="M.Com"
+                                        {% if selected_department == 'M.Com' %}selected{% endif %}>
+                                        M.Com
+                                    </option>
+
+                                    <option value="BBA"
+                                        {% if selected_department == 'BBA' %}selected{% endif %}>
+                                        BBA
+                                    </option>
+
+                                    <option value="MBA"
+                                        {% if selected_department == 'MBA' %}selected{% endif %}>
+                                        MBA
+                                    </option>
+
+                                    <option value="B.Sc Mathematics"
+                                        {% if selected_department == 'B.Sc Mathematics' %}selected{% endif %}>
+                                        B.Sc Mathematics
+                                    </option>
+
+                                    <option value="B.Sc Physics"
+                                        {% if selected_department == 'B.Sc Physics' %}selected{% endif %}>
+                                        B.Sc Physics
+                                    </option>
+
+                                    <option value="B.Sc Chemistry"
+                                        {% if selected_department == 'B.Sc Chemistry' %}selected{% endif %}>
+                                        B.Sc Chemistry
+                                    </option>
+
+                                    <option value="B.Sc Biotechnology"
+                                        {% if selected_department == 'B.Sc Biotechnology' %}selected{% endif %}>
+                                        B.Sc Biotechnology
+                                    </option>
+
+                                    <option value="B.Sc Microbiology"
+                                        {% if selected_department == 'B.Sc Microbiology' %}selected{% endif %}>
+                                        B.Sc Microbiology
+                                    </option>
+
+                                    <option value="B.Sc Electronics"
+                                        {% if selected_department == 'B.Sc Electronics' %}selected{% endif %}>
+                                        B.Sc Electronics
+                                    </option>
+
+                                    <option value="BA English"
+                                        {% if selected_department == 'BA English' %}selected{% endif %}>
+                                        BA English
+                                    </option>
+
+                                    <option value="BA Tamil"
+                                        {% if selected_department == 'BA Tamil' %}selected{% endif %}>
+                                        BA Tamil
+                                    </option>
+
+                                    <option value="BA History"
+                                        {% if selected_department == 'BA History' %}selected{% endif %}>
+                                        BA History
+                                    </option>
+
+                                    <option value="BA Economics"
+                                        {% if selected_department == 'BA Economics' %}selected{% endif %}>
+                                        BA Economics
+                                    </option>
+
+                                    <option value="BA Journalism"
+                                        {% if selected_department == 'BA Journalism' %}selected{% endif %}>
+                                        BA Journalism
+                                    </option>
+
+                                    <option value="Other"
+                                        {% if selected_department == 'Other' %}selected{% endif %}>
+                                        Other
+                                    </option>
+                                </select>
+                            </div>
+                        </div>
+
+                    </div>
+                </section>
+
+                <!-- ACADEMIC DETAILS -->
+
+                <section class="section-card">
+                    <div class="section-heading">
+                        <div class="section-heading-icon">
+                            <i class="fa-solid fa-book-open"></i>
+                        </div>
+
+                        <div>
+                            <h3>Academic Details</h3>
+                            <p>Enter marks as percentages and PG score as CGPA.</p>
+                        </div>
+                    </div>
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label for="tenth_percentage">
+                                10th Percentage <span class="required">*</span>
+                            </label>
+
+                            <input
+                                type="number"
+                                id="tenth_percentage"
+                                name="tenth_percentage"
+                                class="input-control"
+                                min="0"
+                                max="100"
+                                step="0.01"
+                                placeholder="Example: 75"
+                                value="{{ student.get('tenth_percentage', '') if student else '' }}"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="twelfth_percentage">
+                                12th Percentage <span class="required">*</span>
+                            </label>
+
+                            <input
+                                type="number"
+                                id="twelfth_percentage"
+                                name="twelfth_percentage"
+                                class="input-control"
+                                min="0"
+                                max="100"
+                                step="0.01"
+                                placeholder="Example: 80"
+                                value="{{ student.get('twelfth_percentage', '') if student else '' }}"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="ug_percentage">
+                                UG Percentage / CGPA <span class="required">*</span>
+                            </label>
+
+                            <input
+                                type="number"
+                                id="ug_percentage"
+                                name="ug_percentage"
+                                class="input-control"
+                                min="0"
+                                max="100"
+                                step="0.01"
+                                placeholder="Enter percentage or CGPA"
+                                value="{{ student.get('ug_percentage', '') if student else '' }}"
+                                required
+                            >
+
+                            <small class="field-note">
+                                You may enter either percentage or CGPA.
+                            </small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="pg_cgpa">
+                                PG CGPA <span class="required">*</span>
+                            </label>
+
+                            <input
+                                type="number"
+                                id="pg_cgpa"
+                                name="pg_cgpa"
+                                class="input-control"
+                                min="0"
+                                max="10"
+                                step="0.01"
+                                placeholder="Example: 8.2"
+                                value="{{ student.get('pg_cgpa', '') if student else '' }}"
+                                required
+                            >
+                        </div>
+
+                    </div>
+                </section>
+
+                <!-- SKILLS AND CERTIFICATIONS -->
+
+                <section class="section-card">
+                    <div class="section-heading">
+                        <div class="section-heading-icon">
+                            <i class="fa-solid fa-medal"></i>
+                        </div>
+
+                        <div>
+                            <h3>Skills and Certifications</h3>
+                            <p>Select skills and completed certifications.</p>
+                        </div>
+                    </div>
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label>
+                                Skills Known <span class="required">*</span>
+                            </label>
+
+                            <div class="multi-select-box" id="skillsMultiSelect">
+                                <button
+                                    type="button"
+                                    class="multi-select-button"
+                                    id="skillsButton"
+                                >
+                                    <span class="multi-select-text" id="skillsButtonText">
+                                        Select one or more skills
+                                    </span>
+
+                                    <i class="fa-solid fa-chevron-down"></i>
+                                </button>
+
+                                <div class="multi-select-menu" id="skillsMenu"></div>
+                            </div>
+
+                            <div class="selected-tags" id="skillTags"></div>
+
+                            <input
+                                type="hidden"
+                                id="skills"
+                                name="skills"
+                                value="{{ student.get('skills', '') if student else '' }}"
+                                required
+                            >
+
+                            <input
+                                type="text"
+                                id="customSkill"
+                                class="input-control custom-entry"
+                                placeholder="Enter another skill"
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label>
+                                Completed Certifications
+                            </label>
+
+                            <div class="multi-select-box" id="certificationMultiSelect">
+                                <button
+                                    type="button"
+                                    class="multi-select-button"
+                                    id="certificationButton"
+                                >
+                                    <span
+                                        class="multi-select-text"
+                                        id="certificationButtonText"
+                                    >
+                                        Select completed certifications
+                                    </span>
+
+                                    <i class="fa-solid fa-chevron-down"></i>
+                                </button>
+
+                                <div
+                                    class="multi-select-menu"
+                                    id="certificationMenu"
+                                ></div>
+                            </div>
+
+                            <div
+                                class="selected-tags"
+                                id="certificationTags"
+                            ></div>
+
+                            <input
+                                type="hidden"
+                                id="certification"
+                                name="certification"
+                                value="{{ student.get('certification', '') if student else '' }}"
+                            >
+
+                            <input
+                                type="text"
+                                id="customCertification"
+                                class="input-control custom-entry"
+                                placeholder="Enter another certification"
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="internship">
+                                Internship Completed <span class="required">*</span>
+                            </label>
+
+                            <div class="input-wrapper">
+                                <i class="fa-solid fa-briefcase"></i>
+
+                                <select
+                                    id="internship"
+                                    name="internship"
+                                    class="select-control"
+                                    required
+                                >
+                                    <option value="">Select an option</option>
+
+                                    <option
+                                        value="Yes"
+                                        {% if student and student.get('internship') == 'Yes' %}
+                                            selected
+                                        {% endif %}
+                                    >
+                                        Yes
+                                    </option>
+
+                                    <option
+                                        value="No"
+                                        {% if student and student.get('internship') == 'No' %}
+                                            selected
+                                        {% endif %}
+                                    >
+                                        No
+                                    </option>
+                                </select>
+                            </div>
+                        </div>
+
+                    </div>
+                </section>
+
+                <!-- ASSESSMENT SCORES -->
+
+                <section class="section-card">
+                    <div class="section-heading">
+                        <div class="section-heading-icon">
+                            <i class="fa-solid fa-chart-line"></i>
+                        </div>
+
+                        <div>
+                            <h3>Placement Assessment Scores</h3>
+                            <p>Enter each assessment score between 0 and 100.</p>
+                        </div>
+                    </div>
+
+                    <div class="score-grid">
+
+                        <div class="score-card">
+                            <label for="communication_score">
+                                <i class="fa-solid fa-comments"></i>
+                                Communication Score
+                            </label>
+
+                            <input
+                                type="number"
+                                id="communication_score"
+                                name="communication_score"
+                                class="input-control"
+                                min="0"
+                                max="100"
+                                step="1"
+                                placeholder="0 - 100"
+                                value="{{ student.get('communication_score', '') if student else '' }}"
+                                required
+                            >
+                        </div>
+
+                        <div class="score-card">
+                            <label for="logical_score">
+                                <i class="fa-solid fa-puzzle-piece"></i>
+                                Logical Score
+                            </label>
+
+                            <input
+                                type="number"
+                                id="logical_score"
+                                name="logical_score"
+                                class="input-control"
+                                min="0"
+                                max="100"
+                                step="1"
+                                placeholder="0 - 100"
+                                value="{{ student.get('logical_score', '') if student else '' }}"
+                                required
+                            >
+                        </div>
+
+                        <div class="score-card">
+                            <label for="quantitative_score">
+                                <i class="fa-solid fa-calculator"></i>
+                                Quantitative Score
+                            </label>
+
+                            <input
+                                type="number"
+                                id="quantitative_score"
+                                name="quantitative_score"
+                                class="input-control"
+                                min="0"
+                                max="100"
+                                step="1"
+                                placeholder="0 - 100"
+                                value="{{ student.get('quantitative_score', '') if student else '' }}"
+                                required
+                            >
+                        </div>
+
+                        <div class="score-card">
+                            <label for="verbal_score">
+                                <i class="fa-solid fa-language"></i>
+                                Verbal Score
+                            </label>
+
+                            <input
+                                type="number"
+                                id="verbal_score"
+                                name="verbal_score"
+                                class="input-control"
+                                min="0"
+                                max="100"
+                                step="1"
+                                placeholder="0 - 100"
+                                value="{{ student.get('verbal_score', '') if student else '' }}"
+                                required
+                            >
+                        </div>
+
+                        <div class="score-card">
+                            <label for="technical_score">
+                                <i class="fa-solid fa-code"></i>
+                                Technical Score
+                            </label>
+
+                            <input
+                                type="number"
+                                id="technical_score"
+                                name="technical_score"
+                                class="input-control"
+                                min="0"
+                                max="100"
+                                step="1"
+                                placeholder="0 - 100"
+                                value="{{ student.get('technical_score', '') if student else '' }}"
+                            >
+
+                            <div class="technical-note" id="technicalNote">
+                                Technical score is not applicable for this department.
+                            </div>
+                        </div>
+
+                    </div>
+                </section>
+
+                <div class="form-actions">
+                    <button
+                        type="button"
+                        class="clear-button"
+                        id="clearButton"
+                    >
+                        <i class="fa-solid fa-eraser"></i>
+                        Clear Details
+                    </button>
+
+                    <button
+                        type="submit"
+                        class="submit-button"
+                        id="submitButton"
+                    >
+                        <span class="loading-spinner" id="loadingSpinner"></span>
+
+                        <i class="fa-solid fa-wand-magic-sparkles" id="submitIcon"></i>
+
+                        <span id="submitText">
+                            Generate Placement Prediction
+                        </span>
+                    </button>
+                </div>
+
+            </form>
+        </div>
+    </section>
+</main>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+
+        const department = document.getElementById("department");
+
+        const technicalScore =
+            document.getElementById("technical_score");
+
+        const technicalNote =
+            document.getElementById("technicalNote");
+
+        const studentForm =
+            document.getElementById("studentForm");
+
+        const clearButton =
+            document.getElementById("clearButton");
+
+        const submitButton =
+            document.getElementById("submitButton");
+
+        const loadingSpinner =
+            document.getElementById("loadingSpinner");
+
+        const submitIcon =
+            document.getElementById("submitIcon");
+
+        const submitText =
+            document.getElementById("submitText");
+
+
+        const skillOptions = {
+            computer: [
+                "Python",
+                "Java",
+                "C",
+                "C++",
+                "SQL",
+                "HTML",
+                "CSS",
+                "JavaScript",
+                "React",
+                "Flask",
+                "Django",
+                "AWS",
+                "Microsoft Azure",
+                "Machine Learning",
+                "Data Analytics",
+                "Power BI",
+                "Git and GitHub",
+                "Other"
+            ],
+
+            commerce: [
+                "Tally Prime",
+                "GST Filing",
+                "Accounting",
+                "Auditing",
+                "Banking",
+                "Advanced Excel",
+                "Financial Analysis",
+                "Power BI",
+                "Taxation",
+                "Other"
+            ],
+
+            management: [
+                "Marketing",
+                "Human Resource Management",
+                "Sales",
+                "Leadership",
+                "CRM",
+                "Business Analytics",
+                "Project Management",
+                "Advanced Excel",
+                "Digital Marketing",
+                "Other"
+            ],
+
+            arts: [
+                "Content Writing",
+                "Editing",
+                "Public Speaking",
+                "Creative Writing",
+                "Journalism",
+                "Digital Marketing",
+                "Adobe Photoshop",
+                "Communication",
+                "Other"
+            ],
+
+            science: [
+                "Laboratory Techniques",
+                "Research Methods",
+                "Data Analysis",
+                "Advanced Excel",
+                "Power BI",
+                "Python",
+                "Bioinformatics",
+                "Scientific Documentation",
+                "Other"
+            ],
+
+            other: [
+                "Communication",
+                "Microsoft Office",
+                "Advanced Excel",
+                "Teamwork",
+                "Leadership",
+                "Problem Solving",
+                "Digital Marketing",
+                "Other"
+            ]
+        };
+
+
+        const certificationOptions = {
+            computer: [
+                "AWS Certified Cloud Practitioner",
+                "Microsoft Azure Fundamentals",
+                "Python Programming Certification",
+                "SQL and Database Certification",
+                "Web Development Certification",
+                "Power BI Certification",
+                "Machine Learning Fundamentals",
+                "Git and GitHub Certification",
+                "Other"
+            ],
+
+            commerce: [
+                "Tally Prime Certification",
+                "GST Practitioner Certification",
+                "Advanced Excel Certification",
+                "Power BI Certification",
+                "Financial Accounting Certification",
+                "Banking and Finance Certification",
+                "NISM Certification",
+                "Other"
+            ],
+
+            management: [
+                "Digital Marketing Certification",
+                "Human Resource Analytics",
+                "Business Analytics Certification",
+                "Project Management Fundamentals",
+                "Six Sigma Yellow Belt",
+                "CRM Certification",
+                "Advanced Excel Certification",
+                "Other"
+            ],
+
+            arts: [
+                "Content Writing Certification",
+                "Public Speaking Certification",
+                "Digital Marketing Certification",
+                "Adobe Photoshop Certification",
+                "Creative Writing Certification",
+                "Journalism Fundamentals",
+                "Other"
+            ],
+
+            science: [
+                "Data Analysis with Excel",
+                "Research Methodology Certification",
+                "Laboratory Safety Certification",
+                "Power BI Fundamentals",
+                "Python for Data Analysis",
+                "Bioinformatics Fundamentals",
+                "Other"
+            ],
+
+            other: [
+                "Microsoft Office Certification",
+                "Advanced Excel Certification",
+                "Business Communication Certification",
+                "Digital Marketing Fundamentals",
+                "Project Management Fundamentals",
+                "Other"
+            ]
+        };
+
+
+        function getDepartmentGroup(value) {
+            const departmentValue = (value || "").toLowerCase();
+
+            const computerKeywords = [
+                "computer",
+                "software systems",
+                "bca",
+                "mca",
+                "information technology",
+                "artificial intelligence",
+                "data science",
+                "cyber"
+            ];
+
+            const commerceKeywords = [
+                "b.com",
+                "m.com",
+                "commerce",
+                "accounting",
+                "finance"
+            ];
+
+            const managementKeywords = [
+                "bba",
+                "mba",
+                "management",
+                "business administration"
+            ];
+
+            const artsKeywords = [
+                "ba ",
+                "english",
+                "tamil",
+                "history",
+                "economics",
+                "journalism",
+                "arts"
+            ];
+
+            const scienceKeywords = [
+                "mathematics",
+                "physics",
+                "chemistry",
+                "biotechnology",
+                "microbiology",
+                "electronics",
+                "science"
+            ];
+
+            if (
+                computerKeywords.some(
+                    keyword => departmentValue.includes(keyword)
+                )
+            ) {
+                return "computer";
+            }
+
+            if (
+                commerceKeywords.some(
+                    keyword => departmentValue.includes(keyword)
+                )
+            ) {
+                return "commerce";
+            }
+
+            if (
+                managementKeywords.some(
+                    keyword => departmentValue.includes(keyword)
+                )
+            ) {
+                return "management";
+            }
+
+            if (
+                artsKeywords.some(
+                    keyword => departmentValue.includes(keyword)
+                )
+            ) {
+                return "arts";
+            }
+
+            if (
+                scienceKeywords.some(
+                    keyword => departmentValue.includes(keyword)
+                )
+            ) {
+                return "science";
+            }
+
+            return "other";
+        }
+
+
+        function createMultiSelect(config) {
+            const menu =
+                document.getElementById(config.menuId);
+
+            const button =
+                document.getElementById(config.buttonId);
+
+            const buttonText =
+                document.getElementById(config.buttonTextId);
+
+            const tagsContainer =
+                document.getElementById(config.tagsId);
+
+            const hiddenInput =
+                document.getElementById(config.hiddenInputId);
+
+            const customInput =
+                document.getElementById(config.customInputId);
+
+            let selectedValues = [];
+
+            function parseInitialValues() {
+                const initialValue = hiddenInput.value.trim();
+
+                if (!initialValue) {
+                    selectedValues = [];
+                    return;
+                }
+
+                selectedValues = initialValue
+                    .split(",")
+                    .map(value => value.trim())
+                    .filter(Boolean);
+            }
+
+
+            function updateHiddenValue() {
+                hiddenInput.value = selectedValues.join(", ");
+            }
+
+
+            function updateDisplay() {
+                tagsContainer.innerHTML = "";
+
+                if (selectedValues.length === 0) {
+                    buttonText.textContent = config.placeholder;
+                } else {
+                    buttonText.textContent =
+                        selectedValues.length + " selected";
+                }
+
+                selectedValues.forEach(function (value) {
+                    const tag = document.createElement("span");
+                    tag.className = "selected-tag";
+                    tag.textContent = value;
+                    tagsContainer.appendChild(tag);
+                });
+
+                updateHiddenValue();
+            }
+
+
+            function addCustomValue() {
+                const customValue = customInput.value.trim();
+
+                if (
+                    customValue &&
+                    !selectedValues.includes(customValue)
+                ) {
+                    selectedValues.push(customValue);
+                }
+
+                customInput.value = "";
+                customInput.style.display = "none";
+
+                const otherCheckbox =
+                    menu.querySelector(
+                        'input[value="Other"]'
+                    );
+
+                if (otherCheckbox) {
+                    otherCheckbox.checked = false;
+                }
+
+                updateDisplay();
+            }
+
+
+            function renderOptions(options) {
+                menu.innerHTML = "";
+
+                options.forEach(function (optionValue) {
+                    const label =
+                        document.createElement("label");
+
+                    label.className = "multi-option";
+
+                    const checkbox =
+                        document.createElement("input");
+
+                    checkbox.type = "checkbox";
+                    checkbox.value = optionValue;
+
+                    checkbox.checked =
+                        selectedValues.includes(optionValue);
+
+                    const span =
+                        document.createElement("span");
+
+                    span.textContent = optionValue;
+
+                    checkbox.addEventListener(
+                        "change",
+                        function () {
+                            if (optionValue === "Other") {
+                                if (checkbox.checked) {
+                                    customInput.style.display = "block";
+                                    customInput.focus();
+                                } else {
+                                    customInput.style.display = "none";
+                                }
+
+                                return;
+                            }
+
+                            if (checkbox.checked) {
+                                if (
+                                    !selectedValues.includes(optionValue)
+                                ) {
+                                    selectedValues.push(optionValue);
+                                }
+                            } else {
+                                selectedValues =
+                                    selectedValues.filter(
+                                        item => item !== optionValue
+                                    );
+                            }
+
+                            updateDisplay();
+                        }
+                    );
+
+                    label.appendChild(checkbox);
+                    label.appendChild(span);
+                    menu.appendChild(label);
+                });
+            }
+
+
+            button.addEventListener("click", function (event) {
+                event.stopPropagation();
+
+                document
+                    .querySelectorAll(".multi-select-menu")
+                    .forEach(function (otherMenu) {
+                        if (otherMenu !== menu) {
+                            otherMenu.classList.remove("open");
+                        }
+                    });
+
+                menu.classList.toggle("open");
+            });
+
+
+            menu.addEventListener("click", function (event) {
+                event.stopPropagation();
+            });
+
+
+            customInput.addEventListener(
+                "keydown",
+                function (event) {
+                    if (event.key === "Enter") {
+                        event.preventDefault();
+                        addCustomValue();
+                    }
+                }
+            );
+
+
+            customInput.addEventListener(
+                "blur",
+                function () {
+                    if (customInput.value.trim()) {
+                        addCustomValue();
+                    }
+                }
+            );
+
+
+            document.addEventListener("click", function () {
+                menu.classList.remove("open");
+            });
+
+
+            parseInitialValues();
+            updateDisplay();
+
+            return {
+                setOptions: renderOptions,
+
+                reset: function () {
+                    selectedValues = [];
+                    hiddenInput.value = "";
+                    customInput.value = "";
+                    customInput.style.display = "none";
+                    updateDisplay();
+                },
+
+                hasSelection: function () {
+                    return selectedValues.length > 0;
+                }
+            };
+        }
+
+
+        const skillsSelector = createMultiSelect({
+            menuId: "skillsMenu",
+            buttonId: "skillsButton",
+            buttonTextId: "skillsButtonText",
+            tagsId: "skillTags",
+            hiddenInputId: "skills",
+            customInputId: "customSkill",
+            placeholder: "Select one or more skills"
+        });
+
+
+        const certificationSelector = createMultiSelect({
+            menuId: "certificationMenu",
+            buttonId: "certificationButton",
+            buttonTextId: "certificationButtonText",
+            tagsId: "certificationTags",
+            hiddenInputId: "certification",
+            customInputId: "customCertification",
+            placeholder: "Select completed certifications"
+        });
+
+
+        function updateDepartmentFields() {
+            const group =
+                getDepartmentGroup(department.value);
+
+            skillsSelector.setOptions(
+                skillOptions[group] || skillOptions.other
+            );
+
+            certificationSelector.setOptions(
+                certificationOptions[group] ||
+                certificationOptions.other
+            );
+
+            if (group === "computer") {
+                technicalScore.disabled = false;
+                technicalScore.required = true;
+
+                if (technicalScore.value === "NA") {
+                    technicalScore.value = "";
+                }
+
+                technicalScore.placeholder = "0 - 100";
+                technicalNote.style.display = "none";
+            } else {
+                technicalScore.required = false;
+                technicalScore.disabled = true;
+                technicalScore.value = "";
+                technicalScore.placeholder = "Not Applicable";
+                technicalNote.style.display = "block";
+            }
+        }
+
+
+        department.addEventListener(
+            "change",
+            updateDepartmentFields
+        );
+
+
+        clearButton.addEventListener("click", function () {
+            const shouldClear = confirm(
+                "Do you want to clear all entered details?"
+            );
+
+            if (!shouldClear) {
+                return;
+            }
+
+            studentForm.reset();
+
+            skillsSelector.reset();
+            certificationSelector.reset();
+
+            technicalScore.disabled = false;
+            technicalScore.required = false;
+            technicalNote.style.display = "none";
+
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+        });
+
+
+        studentForm.addEventListener("submit", function (event) {
+            const skillsInput =
+                document.getElementById("skills");
+
+            if (!skillsInput.value.trim()) {
+                event.preventDefault();
+
+                alert("Select at least one skill.");
+
+                document
+                    .getElementById("skillsButton")
+                    .focus();
+
+                return;
+            }
+
+            const scoreInputs =
+                studentForm.querySelectorAll(
+                    'input[type="number"]:not(:disabled)'
+                );
+
+            let invalidScore = false;
+
+            scoreInputs.forEach(function (input) {
+                if (!input.value) {
+                    return;
+                }
+
+                const value = Number(input.value);
+                const minimum = Number(input.min);
+                const maximum = Number(input.max);
+
+                if (
+                    (!Number.isNaN(minimum) && value < minimum) ||
+                    (!Number.isNaN(maximum) && value > maximum)
+                ) {
+                    invalidScore = true;
+                    input.focus();
+                }
+            });
+
+            if (invalidScore) {
+                event.preventDefault();
+
+                alert(
+                    "Please check the entered scores and academic values."
+                );
+
+                return;
+            }
+
+            if (technicalScore.disabled) {
+                technicalScore.disabled = false;
+                technicalScore.value = "NA";
+            }
+
+            submitButton.disabled = true;
+            loadingSpinner.style.display = "inline-block";
+            submitIcon.style.display = "none";
+            submitText.textContent = "Generating Prediction...";
+        });
+
+
+        updateDepartmentFields();
+    });
+</script>
+
+</body>
+</html>

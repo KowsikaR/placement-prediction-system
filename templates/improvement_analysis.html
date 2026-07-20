@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Improvement Analysis</title>
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/style.css') }}"
+    >
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        body {
+            min-height: 100vh;
+            background: linear-gradient(
+                135deg,
+                #eef2ff,
+                #f8fafc,
+                #ecfeff
+            );
+        }
+
+        .analysis-header {
+            padding: 28px;
+            margin-bottom: 28px;
+            border-radius: 22px;
+            text-align: center;
+
+            background: linear-gradient(
+                135deg,
+                #7c3aed,
+                #4f46e5,
+                #2563eb
+            );
+
+            color: white;
+        }
+
+        .analysis-header h2 {
+            margin-bottom: 8px;
+            color: white;
+            font-weight: 800;
+        }
+
+        .analysis-header p {
+            margin-bottom: 0;
+        }
+
+        .score-card {
+            height: 100%;
+            padding: 24px;
+            border-radius: 20px;
+            text-align: center;
+
+            background: white;
+            border: 1px solid #e2e8f0;
+
+            box-shadow:
+                0 10px 28px rgba(15, 23, 42, 0.08);
+        }
+
+        .score-card h5 {
+            margin-bottom: 14px;
+            color: #64748b;
+            font-size: 15px;
+        }
+
+        .score-card h2 {
+            margin-bottom: 0;
+            font-size: 34px;
+            font-weight: 800;
+        }
+
+        .initial-score {
+            color: #dc2626;
+        }
+
+        .current-score {
+            color: #16a34a;
+        }
+
+        .improvement-score {
+            color: #2563eb;
+        }
+
+        .analysis-section {
+            padding: 26px;
+            margin-top: 24px;
+            border-radius: 20px;
+
+            background: white;
+            border: 1px solid #e2e8f0;
+
+            box-shadow:
+                0 10px 28px rgba(15, 23, 42, 0.07);
+        }
+
+        .analysis-section h4 {
+            margin-bottom: 18px;
+            color: #1e293b;
+            font-weight: 800;
+        }
+
+        .summary-box {
+            padding: 20px;
+            margin-top: 24px;
+            border-radius: 16px;
+
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+        }
+
+        .progress {
+            height: 24px;
+            border-radius: 50px;
+            background: #e2e8f0;
+        }
+
+        .progress-bar {
+            border-radius: 50px;
+            font-weight: 700;
+        }
+
+        .chart-container {
+            position: relative;
+            width: 100%;
+            height: 340px;
+        }
+
+        .item-grid {
+            display: grid;
+            grid-template-columns: repeat(
+                auto-fit,
+                minmax(220px, 1fr)
+            );
+            gap: 14px;
+        }
+
+        .completed-item {
+            padding: 17px;
+            border-radius: 14px;
+            text-align: center;
+
+            background: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            border-left: 5px solid #16a34a;
+
+            color: #166534;
+            font-weight: 700;
+        }
+
+        .recommendation-item {
+            padding: 17px;
+            border-radius: 14px;
+            text-align: center;
+
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            border-left: 5px solid #2563eb;
+
+            color: #1e40af;
+            font-weight: 700;
+        }
+
+        .action-buttons {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 28px;
+        }
+
+        @media (max-width: 768px) {
+            .analysis-header {
+                padding: 22px;
+            }
+
+            .analysis-section {
+                padding: 20px;
+            }
+
+            .chart-container {
+                height: 290px;
+            }
+
+            .action-buttons .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container py-5">
+
+    <div class="form-card">
+
+        <div class="analysis-header">
+
+            <h2>
+                Improvement Analysis
+            </h2>
+
+            <p>
+                Track how completed certifications improve placement readiness.
+            </p>
+
+        </div>
+
+
+        {% if prediction_result %}
+
+            <div class="alert alert-primary">
+
+                <strong>Student:</strong>
+                {{ prediction_result.get('name', 'Student') }}
+
+                <br>
+
+                <strong>Roll Number:</strong>
+                {{ prediction_result.get('roll_no', '') }}
+
+                <br>
+
+                <strong>Department:</strong>
+                {{ prediction_result.get('department', '') }}
+
+            </div>
+
+
+            <div class="row g-4">
+
+                <div class="col-md-4">
+
+                    <div class="score-card">
+
+                        <h5>
+                            Initial Probability
+                        </h5>
+
+                        <h2 class="initial-score">
+                            {{ initial_probability }}%
+                        </h2>
+
+                    </div>
+
+                </div>
+
+
+                <div class="col-md-4">
+
+                    <div class="score-card">
+
+                        <h5>
+                            Current Probability
+                        </h5>
+
+                        <h2 class="current-score">
+                            {{ current_probability }}%
+                        </h2>
+
+                    </div>
+
+                </div>
+
+
+                <div class="col-md-4">
+
+                    <div class="score-card">
+
+                        <h5>
+                            Total Improvement
+                        </h5>
+
+                        <h2 class="improvement-score">
+                            +{{ improvement_value }}%
+                        </h2>
+
+                    </div>
+
+                </div>
+
+                
+            </div>
+
+
+            <div class="summary-box">
+
+                <h5 class="mb-3">
+                    Current Placement Readiness
+                </h5>
+
+                <div class="progress">
+
+                    <div
+                        class="
+                            progress-bar
+                            {% if current_probability >= 80 %}
+                                bg-success
+                            {% elif current_probability >= 60 %}
+                                bg-warning
+                            {% else %}
+                                bg-danger
+                            {% endif %}
+                        "
+                        role="progressbar"
+                        style="width: {{ current_probability }}%;"
+                        aria-valuenow="{{ current_probability }}"
+                        aria-valuemin="0"
+                        aria-valuemax="100"
+                    >
+                        {{ current_probability }}%
+                    </div>
+
+                </div>
+
+
+                <p class="text-muted mt-3 mb-0">
+
+                    {% if current_probability >= 80 %}
+
+                        Your placement readiness is high. Continue mock
+                        interviews and company-specific preparation.
+
+                    {% elif current_probability >= 60 %}
+
+                        Your placement readiness is moderate. Continue the
+                        recommended certifications and improve weaker areas.
+
+                    {% else %}
+
+                        Focus on aptitude, communication, technical skills,
+                        and certifications to improve placement readiness.
+
+                    {% endif %}
+
+                </p>
+
+            </div>
+
+
+            <div class="analysis-section">
+
+                <h4>
+                    Probability Improvement Chart
+                </h4>
+
+                <div class="chart-container">
+
+                    <canvas id="improvementChart"></canvas>
+
+                </div>
+
+            </div>
+
+
+            <div class="analysis-section">
+
+                <h4>
+                    Completed Certifications
+                </h4>
+
+                {% if completed_certifications %}
+
+                    <div class="item-grid">
+
+                        {% for certification in completed_certifications %}
+
+                            <div class="completed-item">
+
+                                {{ certification }}
+
+                                <div class="mt-2">
+
+                                    <span class="badge bg-success">
+                                        Completed
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+                        {% endfor %}
+
+                    </div>
+
+                {% else %}
+
+                    <div class="alert alert-info mb-0">
+
+                        No completed certifications have been added yet.
+
+                        <a
+                            href="{{ url_for('update_certification') }}"
+                            class="alert-link"
+                        >
+                            Add Certification
+                        </a>
+
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+
+            <div class="analysis-section">
+
+                <h4>
+                    Next Recommended Certifications
+                </h4>
+
+                {% if next_recommendations %}
+
+                    <div class="item-grid">
+
+                        {% for certification in next_recommendations %}
+
+                            <div class="recommendation-item">
+
+                                {{ certification }}
+
+                            </div>
+
+                        {% endfor %}
+
+                    </div>
+
+                {% else %}
+
+                    <div class="alert alert-success mb-0">
+
+                        You have completed all recommended certifications.
+
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+
+            {% if improvement_value > 0 %}
+
+                <div class="alert alert-success mt-4">
+
+                    <strong>Improvement Recorded!</strong>
+
+                    Your placement readiness has improved by
+
+                    <strong>
+                        {{ improvement_value }}%
+                    </strong>
+
+                    after completing certifications.
+
+                </div>
+
+            {% else %}
+
+                <div class="alert alert-warning mt-4">
+
+                    <strong>No improvement recorded yet.</strong>
+
+                    Complete a recommended certification and add it on the
+                    Update Certification page.
+
+                </div>
+
+            {% endif %}
+
+
+        {% else %}
+
+            <div class="alert alert-warning text-center">
+
+                <h5>
+                    Prediction Result Not Available
+                </h5>
+
+                <p class="mb-3">
+
+                    Enter student details and generate a placement prediction
+                    to view the improvement analysis.
+
+                </p>
+
+                <a
+                    href="{{ url_for('student_form') }}"
+                    class="btn btn-primary"
+                >
+                    Enter Student Details
+                </a>
+
+            </div>
+
+        {% endif %}
+
+
+        <div class="action-buttons">
+
+            {% if prediction_result %}
+
+                <a
+                    href="{{ url_for('prediction') }}"
+                    class="btn btn-secondary btn-lg"
+                >
+                    Back to Prediction
+                </a>
+
+                <a
+                    href="{{ url_for('update_certification') }}"
+                    class="btn btn-success btn-lg"
+                >
+                    Update Certification
+                </a>
+
+            {% endif %}
+
+            <a
+                href="{{ url_for('student_dashboard') }}"
+                class="btn btn-outline-primary btn-lg"
+            >
+                Student Dashboard
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+{% if prediction_result %}
+
+<script>
+    const initialProbability =
+        {{ initial_probability | default(0) | tojson }};
+
+    const currentProbability =
+        {{ current_probability | default(0) | tojson }};
+
+    const completedCertifications =
+        {{ completed_certifications | default([]) | tojson }};
+
+
+    const chartLabels = [
+        "Initial Prediction"
+    ];
+
+    const chartScores = [
+        initialProbability
+    ];
+
+
+    if (completedCertifications.length > 0) {
+
+        completedCertifications.forEach(
+            function (certification, index) {
+
+                chartLabels.push(
+                    "After " + certification
+                );
+
+                const calculatedScore = Math.min(
+                    currentProbability,
+                    initialProbability + ((index + 1) * 5)
+                );
+
+                chartScores.push(
+                    calculatedScore
+                );
+
+            }
+        );
+
+        chartScores[
+            chartScores.length - 1
+        ] = currentProbability;
+
+    } else {
+
+        chartLabels.push(
+            "Current Prediction"
+        );
+
+        chartScores.push(
+            currentProbability
+        );
+
+    }
+
+
+    const chartCanvas =
+        document.getElementById(
+            "improvementChart"
+        );
+
+
+    new Chart(
+        chartCanvas,
+        {
+            type: "line",
+
+            data: {
+                labels: chartLabels,
+
+                datasets: [
+                    {
+                        label: "Placement Probability (%)",
+                        data: chartScores,
+                        borderWidth: 3,
+                        tension: 0.35,
+                        fill: true,
+                        pointRadius: 6,
+                        pointHoverRadius: 8
+                    }
+                ]
+            },
+
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+
+                plugins: {
+                    legend: {
+                        display: true,
+                        position: "top"
+                    },
+
+                    tooltip: {
+                        callbacks: {
+                            label: function (context) {
+                                return (
+                                    "Probability: " +
+                                    context.parsed.y +
+                                    "%"
+                                );
+                            }
+                        }
+                    }
+                },
+
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        max: 100,
+
+                        ticks: {
+                            stepSize: 10,
+
+                            callback: function (value) {
+                                return value + "%";
+                            }
+                        },
+
+                        title: {
+                            display: true,
+                            text: "Placement Probability"
+                        }
+                    },
+
+                    x: {
+                        title: {
+                            display: true,
+                            text: "Certification Progress"
+                        }
+                    }
+                }
+            }
+        }
+    );
+</script>
+
+{% endif %}
+
+</body>
+
+</html>
